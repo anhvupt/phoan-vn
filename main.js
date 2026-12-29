@@ -47,20 +47,7 @@
   );
   onScrollFrame();
 
-  // 2. Interactive "Soi gần tô phở / Thu gọn" Closeup Focus Mode
-  const closeupToggle = document.getElementById('closeup-toggle');
-  if (closeupToggle && heroStage) {
-    const labelEl = closeupToggle.querySelector('.closeup-label');
-    closeupToggle.addEventListener('click', () => {
-      const isCloseup = heroStage.classList.toggle('is-closeup');
-      closeupToggle.setAttribute('aria-pressed', String(isCloseup));
-      if (labelEl) {
-        labelEl.textContent = isCloseup ? 'Thu gọn' : 'Soi gần tô phở';
-      }
-    });
-  }
-
-  // 3. Mobile Navigation Drawer
+  // 2. Mobile Navigation Drawer
   const menuToggle = document.getElementById('menu-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   if (menuToggle && mobileNav) {
@@ -261,23 +248,23 @@
       const digitsOnly = phone.replace(/\D/g, '');
 
       if (!name) {
-        formError.textContent = 'Vui lòng nhập họ và tên để đội ngũ Phở Ân tiện xưng hô.';
+        formError.textContent = 'Nhập tên của bạn để quán tiện xưng hô nhé.';
         formError.hidden = false;
         if (nameInput) nameInput.focus();
         return;
       }
 
       if (digitsOnly.length < 9 || digitsOnly.length > 12) {
-        formError.textContent = 'Vui lòng nhập số điện thoại hoặc Zalo hợp lệ (9–12 chữ số).';
+        formError.textContent = 'Nhập số điện thoại hoặc Zalo (9–12 số) để quán liên hệ lại.';
         formError.hidden = false;
         if (phoneInput) phoneInput.focus();
         return;
       }
 
       formError.hidden = true;
-      const areaNote = city ? ` tại ${city}` : '';
+      const areaNote = city ? ` ở ${city}` : '';
       confirmationText.textContent =
-        `Cảm ơn ${name} (${phone}). Thông tin nhu cầu mở quán${areaNote} đã sẵn sàng — để nhận lịch khai giảng sớm nhất, bạn có thể bấm gọi ngay hotline khóa học 0869 194 805 hoặc nhắn trực tiếp Facebook Phở Ân Đà Lạt.`;
+        `Cảm ơn ${name} (${phone}). Để hỏi lịch lớp gần nhất cho quán dự định mở${areaNote}, bạn bấm gọi thẳng số 0869 194 805 hoặc nhắn Facebook Phở Ân Đà Lạt nhé.`;
 
       inquiryForm.hidden = true;
       formConfirmation.hidden = false;

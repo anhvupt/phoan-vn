@@ -1,6 +1,6 @@
 /* ==========================================================================
    Phở Ân Đà Lạt — Creative Direction & Editorial Hospitality Stylesheet
-   Palette: "Sương Sớm & Quế Hồi Đà Lạt" (AMBRA Editorial + Vietnamese Phở)
+   Palette: "Quế Hồi & Nước Dùng Phở" (AMBRA Editorial + Vietnamese Phở)
    ========================================================================== */
 
 :root {
@@ -472,17 +472,6 @@ input {
   animation: pho-bowl-zoom 16s ease-in-out infinite;
 }
 
-.hero-stage.is-closeup .hero-media-img {
-  animation-play-state: paused;
-  transform: scale(1.24) translate3d(-2%, -1%, 0);
-  transition: transform 760ms var(--ease-editorial);
-}
-
-.hero-stage.is-closeup .hero-copy {
-  opacity: 0.22;
-  transform: translateY(10px);
-}
-
 @keyframes pho-bowl-zoom {
   0%,
   100% {
@@ -573,7 +562,7 @@ input {
 }
 
 .hero-copy {
-  max-width: 660px;
+  max-width: 740px;
   transition: opacity 420ms var(--ease-editorial), transform 420ms var(--ease-editorial);
 }
 
@@ -610,6 +599,8 @@ input {
   align-items: center;
   gap: 7px;
   flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 0.48em;
   transform-origin: left;
 }
 
@@ -684,39 +675,6 @@ input {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.closeup-toggle {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(247, 239, 225, 0.34);
-  background-color: rgba(19, 11, 8, 0.56);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--ink-light);
-  font-size: 0.84rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
-}
-
-.closeup-toggle:hover {
-  border-color: var(--amber);
-  background-color: rgba(19, 11, 8, 0.8);
-}
-
-.closeup-toggle[aria-pressed='true'] {
-  background-color: var(--amber);
-  border-color: var(--amber);
-  color: var(--espresso);
-}
-
-.closeup-toggle[aria-pressed='true'] .zoom-plus {
-  opacity: 0.3;
 }
 
 /* Staged Hero Text Entrance */
@@ -1968,10 +1926,6 @@ input {
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
-  }
-
-  .closeup-toggle {
-    align-self: flex-end;
   }
 
   .morning-ledger-grid {
