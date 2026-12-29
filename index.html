@@ -8,7 +8,7 @@
     name="description"
     content="Phở Ân Đà Lạt tại 23/5 Trần Phú (hẻm Agribank): nước dùng hầm xương trong ngọt thanh, phở tái nạm gầu gân, sườn bò, tủy bò tơ mở bán ~06:00–12:00, cùng khóa học mở quán phở thực chiến 100% offline với Em Duyên."
   />
-  <meta name="theme-color" content="#14110F" />
+  <meta name="theme-color" content="#130B08" />
   <meta name="robots" content="index, follow" />
 
   <!-- Open Graph / Social -->
@@ -34,15 +34,22 @@
   <!-- Preload hero LCP image -->
   <link rel="preload" as="image" href="./assets/hero-pho-bowl.webp" type="image/webp" fetchpriority="high" />
 
-  <!-- Vietnamese-safe Google Fonts: Playfair Display + Be Vietnam Pro -->
+  <!-- Vietnamese-safe Editorial Typography: Cormorant Garamond + Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Progressive enhancement flag before paint so content never stays hidden without JS -->
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-animate');
+    }
+  </script>
 
   <!-- Structured Data: Restaurant + Course -->
   <script type="application/ld+json">
@@ -127,26 +134,24 @@
 <body>
   <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
 
-  <!-- Navbar -->
+  <!-- Floating Editorial Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-link" aria-label="Phở Ân Đà Lạt — Trang chủ">
         <img
           src="./assets/logo-phoan.webp"
           alt="Logo Phở Ân Đà Lạt"
-          width="44"
-          height="44"
+          width="40"
+          height="40"
           class="brand-logo"
           decoding="async"
         />
-        <span class="brand-text">
-          <span class="brand-name">Phở Ân</span>
-          <span class="brand-sub">Đà Lạt · 23/5 Trần Phú</span>
-        </span>
+        <span class="brand-wordmark">Phở Ân</span>
       </a>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="#to-pho" class="nav-link">Tô Phở</a>
+        <a href="#cau-chuyen" class="nav-link">Hương Vị</a>
+        <a href="#thuc-don" class="nav-link">Thực Đơn</a>
         <a href="#ghe-quan" class="nav-link">Ghé Quán</a>
         <a href="#khoa-hoc" class="nav-link">Khóa Học</a>
       </nav>
@@ -156,13 +161,9 @@
           href="https://maps.app.goo.gl/uSEujk8E2tFCaqjx9"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-gold btn-sm"
+          class="btn btn-cream btn-sm"
         >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 21s-6-5.686-6-11a6 6 0 1 1 12 0c0 5.314-6 11-6 11z" />
-            <circle cx="12" cy="10" r="2.5" />
-          </svg>
-          <span>Chỉ Đường</span>
+          <span class="btn-label">Chỉ Đường</span>
         </a>
         <button
           type="button"
@@ -178,22 +179,25 @@
       </div>
     </div>
 
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#to-pho" class="mobile-nav-link">Tô Phở &amp; Thực Đơn</a>
-        <a href="#ghe-quan" class="mobile-nav-link">Ghé Quán &amp; Bản Đồ</a>
-        <a href="#khoa-hoc" class="mobile-nav-link">Khóa Học Mở Quán</a>
+        <a href="#cau-chuyen" class="mobile-nav-link">Hương Vị &amp; Không Gian</a>
+        <a href="#thuc-don" class="mobile-nav-link">Thực Đơn Sáng</a>
+        <a href="#ghe-quan" class="mobile-nav-link">Đường Đến Quán</a>
+        <a href="#khoa-hoc" class="mobile-nav-link">Combo Mở Quán Phở</a>
         <a href="#tu-van" class="mobile-nav-link">Đăng Ký Tư Vấn</a>
-        <div class="mobile-nav-phones">
+        <div class="mobile-nav-meta">
           <a href="tel:0911991725">Gọi quán: 0911 991 725</a>
-          <a href="tel:0869194805">Tư vấn khóa học: 0869 194 805</a>
+          <a href="tel:0869194805">Khóa học: 0869 194 805</a>
         </div>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Section 1: Hero with Steaming Bowl Zoom-In / Zoom-Out Motion -->
+    <!-- Chapter I: Cinematic Full-Bleed Hero with Steaming Bowl Zoom & Steam Motion -->
     <section class="hero-stage" id="top" aria-label="Giới thiệu Phở Ân Đà Lạt">
       <div class="hero-media-scroll" id="hero-media-scroll">
         <picture>
@@ -209,30 +213,39 @@
           />
         </picture>
       </div>
+
+      <!-- Subtle rising organic steam wisps (GPU-composited, disabled in reduced motion) -->
+      <div class="hero-steam" aria-hidden="true">
+        <span class="steam-wisp steam-wisp-1"></span>
+        <span class="steam-wisp steam-wisp-2"></span>
+        <span class="steam-wisp steam-wisp-3"></span>
+      </div>
+
       <div class="hero-scrim" aria-hidden="true"></div>
 
-      <div class="container hero-content">
+      <div class="container hero-layout">
         <div class="hero-copy">
-          <p class="hero-location">Đà Lạt · 23/5 Trần Phú · Hẻm Ngân hàng Agribank</p>
-          <h1 class="hero-title">Phở Ân Đà Lạt — Tô phở nóng giữa sáng sương phố núi</h1>
-          <p class="hero-lead">
-            Nước dùng hầm xương trong ngọt thanh, thịt bò tươi cắt tay mỗi sáng — và nơi truyền nghề mở quán phở thực chiến ngay tại bếp thật ở Đà Lạt.
+          <h1 class="hero-title hero-enter hero-enter-1">
+            Phở Ân Đà Lạt<br />
+            <span class="hero-title-italic">giữa sáng sương <span class="nowrap">phố núi</span></span>
+          </h1>
+          <p class="hero-lead hero-enter hero-enter-2">
+            Nước dùng hầm xương trong ngọt thanh, thịt bò tươi cắt tay mỗi sớm tại 23/5 Trần Phú — và bếp truyền nghề mở quán phở thực chiến 100% offline.
           </p>
-
-          <div class="hero-ctas">
+          <div class="hero-actions hero-enter hero-enter-3">
             <a
               href="https://maps.app.goo.gl/uSEujk8E2tFCaqjx9"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-gold"
+              class="btn btn-amber"
             >
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M12 21s-6-5.686-6-11a6 6 0 1 1 12 0c0 5.314-6 11-6 11z" />
-                <circle cx="12" cy="10" r="2.5" />
+                <circle cx="12" cy="10" r="2.2" />
               </svg>
               <span>Chỉ Đường Google Maps</span>
             </a>
-            <a href="#khoa-hoc" class="btn btn-outline-light">
+            <a href="#khoa-hoc" class="btn btn-ghost-light">
               <span>Tìm Hiểu Khóa Học</span>
             </a>
           </div>
@@ -240,11 +253,11 @@
 
         <button
           type="button"
-          class="closeup-toggle"
+          class="closeup-toggle hero-enter hero-enter-3"
           id="closeup-toggle"
           aria-pressed="false"
         >
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-3.5-3.5" />
             <path class="zoom-plus" d="M11 8v6M8 11h6" />
@@ -253,94 +266,97 @@
         </button>
       </div>
 
-      <!-- Morning Utility Bar -->
-      <div class="morning-bar">
-        <div class="container morning-bar-grid">
-          <div class="morning-item">
-            <span class="morning-label">Địa chỉ quán</span>
-            <strong class="morning-value">23/5 Trần Phú (Hẻm Agribank, Đà Lạt)</strong>
+      <!-- Minimalist Bottom Editorial Morning Ledger -->
+      <div class="morning-ledger">
+        <div class="container morning-ledger-grid">
+          <div class="ledger-cell">
+            <span class="ledger-key">Địa chỉ</span>
+            <span class="ledger-val">23/5 Trần Phú · Hẻm Agribank, Đà Lạt</span>
           </div>
-          <div class="morning-item">
-            <span class="morning-label">Giờ phục vụ sáng</span>
-            <strong class="morning-value">~06:00 – 12:00 <span class="morning-note">(hay hết sớm)</span></strong>
+          <div class="ledger-cell">
+            <span class="ledger-key">Phục vụ sáng</span>
+            <span class="ledger-val">~06:00 – 12:00 <em>(hay hết sớm)</em></span>
           </div>
-          <div class="morning-item morning-item-proof">
-            <span class="rating-pill" aria-label="Đánh giá 4.9 sao trên Google Maps">
-              <span class="rating-star" aria-hidden="true">★</span>
-              <span>4.9 trên Google Maps</span>
+          <div class="ledger-cell">
+            <span class="ledger-key">Google Maps</span>
+            <span class="ledger-val ledger-rating">
+              <svg class="icon-star" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 1.8l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.42l-4.94 2.6.94-5.51-4-3.9 5.53-.8L10 1.8z" />
+              </svg>
+              4.9 trên Google Maps
             </span>
-            <a href="tel:0911991725" class="morning-phone">Gọi quán: 0911 991 725</a>
+          </div>
+          <div class="ledger-cell ledger-cell-end">
+            <span class="ledger-key">Gọi quán</span>
+            <a href="tel:0911991725" class="ledger-phone">0911 991 725</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Signature Bowls & Dining Atmosphere -->
-    <section class="section section-paper" id="to-pho">
+    <!-- Slow Editorial Marquee Band -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Nước dùng hầm xương trong ngọt thanh</span>
+        <span class="marquee-sep">◆</span>
+        <span>Thịt bò tươi cắt tay mỗi sáng</span>
+        <span class="marquee-sep">◆</span>
+        <span>Sườn bò hầm mềm &amp; Tủy bò tơ</span>
+        <span class="marquee-sep">◆</span>
+        <span>23/5 Trần Phú, Đà Lạt</span>
+        <span class="marquee-sep">◆</span>
+        <span>Đào tạo mở quán phở 100% offline</span>
+        <span class="marquee-sep">◆</span>
+        <span>Nước dùng hầm xương trong ngọt thanh</span>
+        <span class="marquee-sep">◆</span>
+        <span>Thịt bò tươi cắt tay mỗi sáng</span>
+        <span class="marquee-sep">◆</span>
+        <span>Sườn bò hầm mềm &amp; Tủy bò tơ</span>
+        <span class="marquee-sep">◆</span>
+        <span>23/5 Trần Phú, Đà Lạt</span>
+        <span class="marquee-sep">◆</span>
+        <span>Đào tạo mở quán phở 100% offline</span>
+        <span class="marquee-sep">◆</span>
+      </div>
+    </div>
+
+    <!-- Chapter II: Editorial Story & Dining Room Spread (Asymmetric Magazine Layout) -->
+    <section class="section section-cream" id="cau-chuyen">
       <div class="container">
-        <div class="section-intro">
-          <p class="section-kicker">Bếp sáng Phở Ân</p>
-          <h2 class="section-heading">Nồi nước dùng trong ngọt thanh cho buổi sáng phố núi</h2>
-          <p class="section-summary">
-            Mỗi nồi nước dùng được hầm kỹ từ xương bò để giữ vị ngọt tự nhiên, thơm nhẹ mùi gừng nướng và hành lá tươi. Thịt bò tươi cắt tay mỗi sáng, phục vụ nóng hổi ngay khi khách vào bàn.
-          </p>
-        </div>
+        <div class="story-spread">
+          <div class="story-lead-col" data-reveal>
+            <h2 class="editorial-heading">
+              Một nồi nước dùng trong, bắt đầu trước khi Đà Lạt tan sương.
+            </h2>
+            <p class="story-body">
+              Ẩn mình ngay đầu hẻm Ngân hàng Agribank trên đường Trần Phú, Phở Ân giữ trọn thói quen bán sáng chỉn chu của phố núi: nước dùng hầm kỹ từ xương bò cho vị ngọt thanh tự nhiên, thịt bò tươi thái tay từng thớ, và không gian sơn vàng ấm sáng luôn gọn gàng trước khi đón vị khách đầu tiên lúc 6 giờ sáng.
+            </p>
 
-        <div class="menu-layout">
-          <!-- Editorial Menu Column -->
-          <div class="menu-sheet">
-            <div class="menu-sheet-header">
-              <h3 class="menu-sheet-title">Các tô phở được khách gọi nhiều</h3>
-              <span class="price-pill">~40.000đ – 70.000đ / tô</span>
-            </div>
-
-            <ul class="dish-list">
-              <li class="dish-item">
-                <div class="dish-head">
-                  <h4>Phở Tái · Nạm · Gầu · Gân · Bò Viên</h4>
-                  <span class="dish-tag">Tô nhỏ / Thường / Lớn</span>
-                </div>
-                <p>
-                  Linh hoạt kết hợp theo khẩu vị: bò tái mềm hồng khi chan nước sôi, nạm chín đậm vị, gầu giòn béo, gân mềm trong và bò viên dai giòn. Có sẵn tô nhỏ cho người ăn ít hoặc trẻ nhỏ.
-                </p>
-              </li>
-
-              <li class="dish-item">
-                <div class="dish-head">
-                  <h4>Phở Sườn Bò &amp; Tủy Bò Tơ</h4>
-                  <span class="dish-tag dish-tag-special">Món đặc biệt</span>
-                </div>
-                <p>
-                  Phần sườn bò hầm mềm róc xương và tủy bò tơ béo thanh được thực khách khen nhiều nhất. Nước dùng thấm vị ngọt xương mà không ngấy, rất hợp sáng se lạnh Đà Lạt.
-                </p>
-              </li>
-
-              <li class="dish-item">
-                <div class="dish-head">
-                  <h4>Tô Thập Cẩm &amp; Trứng Chần</h4>
-                  <span class="dish-tag">Trọn vị sáng</span>
-                </div>
-                <p>
-                  Đầy đủ các phần thịt bò tươi cắt dày vừa miệng, thêm chén trứng chần lòng đào béo bùi và hành tây chần giòn ngọt.
-                </p>
-              </li>
-            </ul>
-
-            <div class="morning-tip" role="note">
-              <svg class="icon tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-              <p>
-                <strong>Mẹo nhỏ khi ghé quán:</strong> Phở Ân chỉ bán buổi sáng (~06:00–12:00) và thường hết sớm vào cuối tuần. Nên ghé <strong>trước 11:30</strong> để còn đủ sườn bò và tủy bò tơ.
-              </p>
+            <!-- Verified Diner Praise Index (Hairline editorial list — zero boxed cards) -->
+            <div class="praise-ledger" aria-label="Điều thực khách đánh giá cao trên Google Maps">
+              <div class="praise-row" data-reveal data-reveal-delay="80">
+                <span class="praise-term">Nước dùng</span>
+                <span class="praise-detail">Trong, ngọt thanh tự nhiên từ xương hầm, thơm hành lá tươi và không gắt vị.</span>
+              </div>
+              <div class="praise-row" data-reveal data-reveal-delay="140">
+                <span class="praise-term">Thịt &amp; sợi phở</span>
+                <span class="praise-detail">Thịt bò tươi mềm, sợi phở dai vừa độ; sườn bò và tủy bò tơ được xử lý kỹ.</span>
+              </div>
+              <div class="praise-row" data-reveal data-reveal-delay="200">
+                <span class="praise-term">Không gian</span>
+                <span class="praise-detail">Sáng sủa, sạch thoáng, khay gia vị chanh ớt tương bày gọn gàng ở mỗi bàn.</span>
+              </div>
+              <div class="praise-row" data-reveal data-reveal-delay="260">
+                <span class="praise-term">Phục vụ</span>
+                <span class="praise-detail">Chủ quán niềm nở, ra món nhanh và nóng hổi cả những sáng cuối tuần đông khách.</span>
+              </div>
             </div>
           </div>
 
-          <!-- Compact Framed Dining Room Photo Card (<= 420px wide for native sharpness) -->
-          <aside class="interior-column" aria-label="Không gian quán Phở Ân Đà Lạt">
-            <figure class="interior-card">
-              <div class="interior-frame">
+          <!-- Compact Framed Real Dining Room Photo (<= 411px native crispness) -->
+          <figure class="gallery-frame-wrap" data-reveal="curtain">
+            <div class="gallery-passepartout">
+              <div class="gallery-image-box">
                 <img
                   src="./assets/interior-phoan.jpg"
                   alt="Không gian phòng ăn sơn vàng ấm sáng, bàn ghế gọn gàng và bảng thực đơn treo tường tại Phở Ân 23/5 Trần Phú Đà Lạt"
@@ -350,35 +366,114 @@
                   decoding="async"
                 />
               </div>
-              <figcaption class="interior-caption">
-                <h3>Không gian sáng sủa, sạch gọn trong hẻm yên tĩnh</h3>
-                <p>
-                  Nằm ngay đầu hẻm Ngân hàng Agribank trên đường Trần Phú, cách trung tâm Đà Lạt vài phút đi xe. Bàn ghế kê thoáng, gia vị chanh ớt tương bày gọn gàng mỗi bàn.
-                </p>
-                <div class="atmosphere-tags">
-                  <span class="tag-pill">Không gian sạch thoáng</span>
-                  <span class="tag-pill">Phục vụ niềm nở</span>
-                  <span class="tag-pill">Gần trung tâm</span>
-                </div>
+              <figcaption class="gallery-caption">
+                <span class="gallery-caption-title">Phòng ăn tại 23/5 Trần Phú</span>
+                <span class="gallery-caption-meta">Không gian sạch thoáng · Phục vụ niềm nở · Gần trung tâm Đà Lạt</span>
               </figcaption>
-            </figure>
-          </aside>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Google Maps Proof & Compact Multilingual Tourist Card -->
-    <section class="section section-tint" id="ghe-quan">
+    <!-- Chapter III: Interactive Printed Menu Ledger (AMBRA Fine-Dining Style) -->
+    <section class="section section-parchment" id="thuc-don">
       <div class="container">
-        <div class="section-intro">
-          <p class="section-kicker">Ghé quán tại Đà Lạt</p>
-          <h2 class="section-heading">Đường đến 23/5 Trần Phú &amp; thông tin nhanh cho du khách</h2>
+        <div class="menu-header-band" data-reveal>
+          <div class="menu-header-copy">
+            <h2 class="editorial-heading">Thực đơn sáng tại quán</h2>
+            <p class="menu-intro-note">
+              Giá tham khảo từ <strong>40.000đ – 70.000đ / tô</strong>, có sẵn tô nhỏ cho người ăn ít hoặc trẻ nhỏ. Quán thường hết sớm vào cuối tuần — nên ghé <strong>trước 11:30</strong> để còn đủ sườn bò và tủy bò tơ.
+            </p>
+          </div>
+
+          <!-- Interactive Menu Filter Tabs with Smooth Sliding Pill -->
+          <div class="menu-tabs" role="tablist" aria-label="Lọc nhóm món phở" id="menu-tabs">
+            <span class="menu-tab-indicator" id="menu-tab-indicator" aria-hidden="true"></span>
+            <button type="button" class="menu-tab is-active" role="tab" aria-selected="true" data-filter="all">Tất cả</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-filter="classic">Truyền thống</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-filter="special">Đặc biệt</button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-filter="addon">Gọi thêm</button>
+          </div>
         </div>
 
-        <div class="visit-grid">
-          <!-- Google Maps Interactive Embed -->
-          <div class="map-panel">
-            <div class="map-frame">
+        <ul class="menu-ledger" id="menu-ledger">
+          <li class="menu-row" data-category="classic" data-reveal>
+            <div class="menu-row-main">
+              <h3 class="menu-dish-name">Phở Tái · Nạm · Gầu</h3>
+              <p class="menu-dish-desc">Bò tái cắt tay hồng mềm khi chan nước dùng sôi, kết hợp nạm chín đậm vị và gầu giòn béo thanh.</p>
+            </div>
+            <div class="menu-row-meta">
+              <span class="menu-size">Tô nhỏ / Thường / Lớn</span>
+            </div>
+          </li>
+
+          <li class="menu-row" data-category="classic" data-reveal>
+            <div class="menu-row-main">
+              <h3 class="menu-dish-name">Phở Gân · Bò Viên</h3>
+              <p class="menu-dish-desc">Gân bò hầm mềm trong vừa độ sần sật cùng bò viên dai giòn, ăn nóng với hành lá và tương đen.</p>
+            </div>
+            <div class="menu-row-meta">
+              <span class="menu-size">Tô nhỏ / Thường / Lớn</span>
+            </div>
+          </li>
+
+          <li class="menu-row is-featured" data-category="special" data-reveal>
+            <div class="menu-row-main">
+              <h3 class="menu-dish-name">Phở Sườn Bò</h3>
+              <p class="menu-dish-desc">Món đặc trưng được thực khách khen nhiều nhất — sườn bò hầm mềm róc xương, ngọt thịt tự nhiên trong làn nước dùng trong.</p>
+            </div>
+            <div class="menu-row-meta">
+              <span class="menu-badge">Được gọi nhiều</span>
+              <span class="menu-size">Nên ghé trước 11:30</span>
+            </div>
+          </li>
+
+          <li class="menu-row is-featured" data-category="special" data-reveal>
+            <div class="menu-row-main">
+              <h3 class="menu-dish-name">Phở Tủy Bò Tơ</h3>
+              <p class="menu-dish-desc">Tủy bò tơ béo mịn, xử lý sạch mùi, chan cùng nước dùng nóng bốc khói rất hợp tiết trời se lạnh Đà Lạt.</p>
+            </div>
+            <div class="menu-row-meta">
+              <span class="menu-badge">Số lượng có hạn</span>
+              <span class="menu-size">Bán sáng</span>
+            </div>
+          </li>
+
+          <li class="menu-row" data-category="special" data-reveal>
+            <div class="menu-row-main">
+              <h3 class="menu-dish-name">Tô Thập Cẩm Đầy Đủ</h3>
+              <p class="menu-dish-desc">Hội tụ đủ tái, nạm, gầu, gân, bò viên trong một tô lớn nóng hổi — lựa chọn trọn vẹn cho bữa sáng nhiều năng lượng.</p>
+            </div>
+            <div class="menu-row-meta">
+              <span class="menu-size">~40.000đ – 70.000đ</span>
+            </div>
+          </li>
+
+          <li class="menu-row" data-category="addon" data-reveal>
+            <div class="menu-row-main">
+              <h3 class="menu-dish-name">Trứng Chần &amp; Hành Tây Chần</h3>
+              <p class="menu-dish-desc">Chén trứng gà chần lòng đào béo bùi kèm hành tây thái mỏng giòn ngọt, rắc thêm chút tiêu xay thơm nồng.</p>
+            </div>
+            <div class="menu-row-meta">
+              <span class="menu-size">Gọi kèm tô phở</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chapter IV: Location, Google Maps & Multilingual Visitor Concierge -->
+    <section class="section section-cream" id="ghe-quan">
+      <div class="container">
+        <div class="visit-spread">
+          <div class="visit-map-col" data-reveal>
+            <h2 class="editorial-heading">Tìm đường đến 23/5 Trần Phú</h2>
+            <p class="visit-sub">
+              Đi thẳng đường Trần Phú, rẽ vào hẻm ngay cạnh Ngân hàng Agribank. Quán nằm gọn trong hẻm yên tĩnh, thuận tiện ghé ăn sáng trước khi khám phá trung tâm Đà Lạt.
+            </p>
+
+            <div class="map-architectural">
               <iframe
                 title="Bản đồ Google Maps dẫn đường tới Phở Ân Đà Lạt — 23/5 Trần Phú"
                 src="https://maps.google.com/maps?q=11.9359154,108.435217+(PH%E1%BB%9E%20%C3%82N%20%C4%90%C3%A0%20L%E1%BA%A1t)&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
@@ -387,54 +482,30 @@
                 allowfullscreen
               ></iframe>
             </div>
-            <div class="map-footer">
-              <div>
-                <p class="map-address"><strong>23/5 Trần Phú, Đà Lạt, Lâm Đồng</strong></p>
-                <p class="map-hint">Vào hẻm ngay cạnh Ngân hàng Agribank · Tọa độ 11.9359, 108.4352</p>
-              </div>
+
+            <div class="map-caption-bar">
+              <span>Tọa độ 11.9359, 108.4352 · Hẻm Ngân hàng Agribank</span>
               <a
                 href="https://maps.app.goo.gl/uSEujk8E2tFCaqjx9"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-dark"
+                class="editorial-link"
               >
-                <span>Mở Google Maps</span>
+                Mở bản đồ Google Maps
               </a>
             </div>
           </div>
 
-          <!-- Right Column: Verified Diner Praise + Compact Tourist Quick-Info -->
-          <div class="visit-side">
-            <div class="praise-card">
-              <div class="praise-header">
-                <h3>Điểm thực khách đánh giá cao</h3>
-                <span class="rating-badge-light">★ 4.9 Google Maps</span>
-              </div>
-              <ul class="praise-list">
-                <li>
-                  <span class="check-dot" aria-hidden="true"></span>
-                  <span><strong>Nước dùng trong, ngọt thanh tự nhiên</strong>, thơm mùi hành lá và không gắt vị bột ngọt.</span>
-                </li>
-                <li>
-                  <span class="check-dot" aria-hidden="true"></span>
-                  <span><strong>Thịt bò tươi mềm</strong>, sợi phở dai vừa độ, sườn và tủy bò được chế biến kỹ.</span>
-                </li>
-                <li>
-                  <span class="check-dot" aria-hidden="true"></span>
-                  <span><strong>Quán sạch sẽ, thoáng mát</strong>, bàn ghế và khay gia vị luôn gọn gàng, chỉn chu.</span>
-                </li>
-                <li>
-                  <span class="check-dot" aria-hidden="true"></span>
-                  <span><strong>Chủ quán và nhân viên niềm nở</strong>, ra món nhanh kể cả sáng cuối tuần đông khách.</span>
-                </li>
-              </ul>
-            </div>
+          <!-- Compact Multilingual Tourist Concierge Folio -->
+          <aside class="visitor-folio" lang="en" data-reveal data-reveal-delay="120">
+            <div class="visitor-folio-inner">
+              <p class="visitor-languages">Beef Pho · 쇠고기 포 · фо бо · เฝอเนื้อ · 牛肉河粉</p>
+              <h3 class="visitor-heading">Visitor Quick Guide</h3>
+              <p class="visitor-lead">
+                A beloved morning-only beef phở kitchen tucked into a quiet alley near central Da Lat, rated 4.9★ on Google Maps.
+              </p>
 
-            <!-- Compact Multilingual / English Tourist Quick-Info Card -->
-            <div class="tourist-card" lang="en">
-              <p class="tourist-multilingual">Beef Pho · 쇠고기 포 · фо бо · เฝอเนื้อ · 牛肉河粉</p>
-              <h3 class="tourist-title">Quick Visitor Guide — Phở Ân Đà Lạt</h3>
-              <dl class="tourist-dl">
+              <dl class="visitor-spec">
                 <div>
                   <dt>Location</dt>
                   <dd>23/5 Tran Phu St, Alley next to Agribank, Da Lat</dd>
@@ -452,185 +523,209 @@
                   <dd>Rare Beef, Beef Rib (Sườn Bò) &amp; Bone Marrow Pho</dd>
                 </div>
               </dl>
+
               <a
                 href="https://maps.app.goo.gl/uSEujk8E2tFCaqjx9"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-herb btn-block"
+                class="btn btn-pine btn-block"
               >
                 <span>Get Directions on Google Maps</span>
               </a>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Course Section — Combo Mở Quán Phở Trọn Gói -->
-    <section class="section section-dark" id="khoa-hoc">
+    <!-- Chapter V: Dark Espresso Atelier — Combo Mở Quán Phở Trọn Gói -->
+    <section class="section section-espresso" id="khoa-hoc">
       <div class="container">
-        <div class="course-intro">
-          <p class="section-kicker section-kicker-gold">Đào tạo nghề bếp &amp; kinh doanh thực chiến</p>
-          <h2 class="section-heading section-heading-light">Combo Mở Quán Phở Trọn Gói</h2>
-          <p class="section-summary section-summary-light">
-            Dành cho anh chị muốn mở quán phở bài bản từ con số 0 hoặc tối ưu lại quán đang bán chậm. Học trực tiếp trong bếp vận hành thật tại Đà Lạt — không học lý thuyết suông.
+        <div class="atelier-header" data-reveal>
+          <h2 class="editorial-heading editorial-heading-light">
+            Combo Mở Quán Phở Trọn Gói
+          </h2>
+          <p class="atelier-lead">
+            Dành cho anh chị muốn mở quán phở bài bản từ con số 0 hoặc tối ưu lại quán đang bán chậm. Học trực tiếp trong bếp vận hành thật tại Đà Lạt — nơi nấu ngon chỉ là 30%, còn setup, vận hành và marketing kéo khách quyết định 70% thành công.
           </p>
         </div>
 
-        <!-- Required High-Contrast Metric Strip (Verified Facts Only) -->
-        <div class="metric-strip" aria-label="Thông số nổi bật của khóa học mở quán phở">
-          <article class="metric-card">
-            <strong class="metric-value">~10 năm</strong>
-            <p class="metric-desc">Kinh nghiệm trực tiếp đứng bếp &amp; vận hành quán đông khách của Em Duyên</p>
-          </article>
-          <article class="metric-card">
-            <strong class="metric-value">4 học phần</strong>
-            <p class="metric-desc">Trọn gói từ Công thức &amp; Cost đến Setup bếp, Vận hành &amp; Marketing</p>
-          </article>
-          <article class="metric-card">
-            <strong class="metric-value">60–90 ngày</strong>
-            <p class="metric-desc">Lộ trình thực tế từ lúc bắt đầu học đến ngày khai trương quán</p>
-          </article>
-          <article class="metric-card">
-            <strong class="metric-value">100% Offline</strong>
-            <p class="metric-desc">Cầm tay chỉ việc ngay tại quán thật 23/5 Trần Phú, Đà Lạt</p>
-          </article>
-          <article class="metric-card metric-card-wide">
-            <strong class="metric-value">30% / 70%</strong>
-            <p class="metric-desc">Nấu ngon là 30%; setup bếp, vận hành chuẩn và marketing kéo khách quyết định 70% hiệu quả quán</p>
-          </article>
-        </div>
-
-        <!-- 4-Part Curriculum Grid -->
-        <div class="subsection">
-          <h3 class="subsection-title">4 học phần trọn gói từ bếp nấu đến doanh thu</h3>
-          <div class="curriculum-grid">
-            <article class="module-card">
-              <span class="module-step">Phần 1</span>
-              <h4>Công thức &amp; Chế biến</h4>
-              <ul>
-                <li>Kỹ thuật hầm xương ra nước dùng trong, ngọt thanh và giữ hương vị ổn định mỗi mẻ.</li>
-                <li>Định lượng từng nguyên liệu tối ưu giá vốn (cost) mà tô phở vẫn đầy đặn.</li>
-                <li>Quy trình sơ chế, bảo quản thịt bò tươi và nấu nhanh phục vụ bán sáng.</li>
-              </ul>
-            </article>
-
-            <article class="module-card">
-              <span class="module-step">Phần 2</span>
-              <h4>Setup Quán A–Z</h4>
-              <ul>
-                <li>Tiêu chí chọn mặt bằng đúng tệp khách và dự trù vốn đầu tư an toàn.</li>
-                <li>Thiết kế khu bếp một chiều gọn gàng, tối ưu thao tác đứng trụng &amp; chan nước.</li>
-                <li>Danh mục nồi, thiết bị cần mua vừa đủ và xây dựng menu dễ gọi món.</li>
-              </ul>
-            </article>
-
-            <article class="module-card">
-              <span class="module-step">Phần 3</span>
-              <h4>Vận Hành Giờ Cao Điểm</h4>
-              <ul>
-                <li>Quy trình phối hợp bếp – bàn giúp ra món đều tay khi khách vào dồn buổi sáng.</li>
-                <li>Cách đào tạo, phân ca nhân viên và giữ chất lượng đồng nhất khi chủ vắng mặt.</li>
-                <li>Kiểm soát định lượng, ghi chép nguyên liệu và hạn chế thất thoát hằng ngày.</li>
-              </ul>
-            </article>
-
-            <article class="module-card">
-              <span class="module-step">Phần 4</span>
-              <h4>Marketing Google Maps &amp; Facebook</h4>
-              <ul>
-                <li>Thiết lập và tối ưu Google Maps giúp khách địa phương lẫn du khách dễ tìm thấy quán.</li>
-                <li>Cách làm nội dung Facebook địa phương đơn giản, thật việc thật không tốn nhiều ngân sách.</li>
-                <li>Kịch bản tuần khai trương tạo đà đông khách và bí quyết giữ chân khách quen quay lại.</li>
-              </ul>
-            </article>
+        <!-- Architectural Typographic Metric Ledger (Zero boxed SaaS cards!) -->
+        <div class="metric-ledger" id="metric-ledger" aria-label="Thông số khóa học mở quán phở">
+          <div class="metric-col" data-reveal>
+            <strong class="metric-figure" data-count-target="10" data-count-prefix="~" data-count-suffix=" năm">~10 năm</strong>
+            <p class="metric-note">Kinh nghiệm trực tiếp đứng bếp &amp; vận hành quán đông khách của Em Duyên</p>
+          </div>
+          <div class="metric-col" data-reveal data-reveal-delay="70">
+            <strong class="metric-figure" data-count-target="4" data-count-suffix=" học phần">4 học phần</strong>
+            <p class="metric-note">Trọn gói từ Công thức &amp; Cost, Setup bếp, Vận hành đến Marketing</p>
+          </div>
+          <div class="metric-col" data-reveal data-reveal-delay="140">
+            <strong class="metric-figure">60–90 ngày</strong>
+            <p class="metric-note">Lộ trình thực tế từ lúc bắt đầu học đến ngày khai trương quán</p>
+          </div>
+          <div class="metric-col" data-reveal data-reveal-delay="210">
+            <strong class="metric-figure" data-count-target="100" data-count-suffix="% Offline">100% Offline</strong>
+            <p class="metric-note">Cầm tay chỉ việc ngay tại quán thật 23/5 Trần Phú, Đà Lạt</p>
+          </div>
+          <div class="metric-col" data-reveal data-reveal-delay="280">
+            <strong class="metric-figure">30% / 70%</strong>
+            <p class="metric-note">Nấu ngon là 30%; setup, vận hành và kéo khách quyết định 70%</p>
           </div>
         </div>
 
-        <!-- Fixed 4-Week Offline Roadmap (Tuần 1 -> Tuần 4) -->
-        <div class="subsection">
-          <div class="roadmap-header">
-            <h3 class="subsection-title">Lộ trình thực hành 4 tuần tại bếp thật</h3>
-            <p class="roadmap-sub">Học đến đâu làm tay đến đó — chuẩn bị đủ kỹ năng để khai trương trong 60–90 ngày.</p>
+        <!-- 4-Part Curriculum Syllabus (Editorial Hairline Grid — Earned 01..04 Sequence) -->
+        <div class="atelier-block">
+          <div class="block-head" data-reveal>
+            <h3 class="block-title">Bốn học phần từ nồi nước dùng đến doanh thu</h3>
           </div>
 
-          <ol class="roadmap-grid">
-            <li class="roadmap-step">
-              <span class="roadmap-week">Tuần 1</span>
-              <h4>Công thức &amp; thực hành nấu</h4>
-              <p>Chọn xương, xử lý thịt bò, căn lửa hầm nước dùng, nêm nếm chuẩn vị và thực hành ra tô trực tiếp.</p>
+          <ol class="syllabus-grid">
+            <li class="syllabus-item" data-reveal>
+              <span class="syllabus-num">01</span>
+              <div class="syllabus-content">
+                <h4>Công thức &amp; Chế biến</h4>
+                <ul>
+                  <li>Kỹ thuật hầm xương ra nước dùng trong, ngọt thanh và ổn định qua từng mẻ nấu.</li>
+                  <li>Định lượng nguyên liệu tối ưu giá vốn (cost) nhưng tô phở vẫn đầy đặn.</li>
+                  <li>Quy trình sơ chế, bảo quản thịt bò tươi và nấu nhanh phục vụ ca sáng.</li>
+                </ul>
+              </div>
             </li>
-            <li class="roadmap-step">
-              <span class="roadmap-week">Tuần 2</span>
-              <h4>Setup quán &amp; bài toán cost</h4>
-              <p>Lên sơ đồ bếp, danh mục trang thiết bị, lập bảng tính giá vốn theo địa phương và định giá bán có lời.</p>
+
+            <li class="syllabus-item" data-reveal data-reveal-delay="90">
+              <span class="syllabus-num">02</span>
+              <div class="syllabus-content">
+                <h4>Setup Quán A–Z</h4>
+                <ul>
+                  <li>Tiêu chí chọn mặt bằng đúng tệp khách và dự trù ngân sách đầu tư an toàn.</li>
+                  <li>Bố trí bếp một chiều gọn gàng, tối ưu thao tác đứng trụng bánh &amp; chan nước.</li>
+                  <li>Danh mục nồi, trang thiết bị vừa đủ và thiết kế thực đơn dễ gọi món.</li>
+                </ul>
+              </div>
             </li>
-            <li class="roadmap-step">
-              <span class="roadmap-week">Tuần 3</span>
-              <h4>Vận hành &amp; xử lý tình huống</h4>
-              <p>Thực tập nhịp bán giờ cao điểm sáng, quản lý nguyên liệu, điều phối nhân sự và xử lý phản hồi khách hàng.</p>
+
+            <li class="syllabus-item" data-reveal data-reveal-delay="140">
+              <span class="syllabus-num">03</span>
+              <div class="syllabus-content">
+                <h4>Vận Hành Giờ Cao Điểm</h4>
+                <ul>
+                  <li>Quy trình phối hợp bếp – bàn ra món đều tay khi khách vào dồn buổi sáng.</li>
+                  <li>Cách phân ca, đào tạo nhân viên và giữ chất lượng đồng nhất khi chủ vắng mặt.</li>
+                  <li>Kiểm soát định lượng, ghi chép nguyên liệu và hạn chế thất thoát hằng ngày.</li>
+                </ul>
+              </div>
             </li>
-            <li class="roadmap-step">
-              <span class="roadmap-week">Tuần 4</span>
-              <h4>Marketing &amp; kế hoạch khai trương</h4>
-              <p>Chuẩn hóa Google Maps, Facebook địa phương và hoàn thiện kế hoạch mở quán chi tiết cho ngày khai trương.</p>
+
+            <li class="syllabus-item" data-reveal data-reveal-delay="210">
+              <span class="syllabus-num">04</span>
+              <div class="syllabus-content">
+                <h4>Marketing Google Maps &amp; Facebook</h4>
+                <ul>
+                  <li>Tối ưu Google Maps giúp khách địa phương lẫn du khách dễ dàng tìm đến quán.</li>
+                  <li>Cách triển khai nội dung Facebook địa phương thật việc thật, tối ưu chi phí.</li>
+                  <li>Kịch bản tuần khai trương tạo đà đông khách và bí quyết giữ chân khách quen.</li>
+                </ul>
+              </div>
             </li>
           </ol>
         </div>
 
-        <!-- Instructor Block: Em Duyên + Post-Course Support & Bonuses -->
-        <div class="subsection instructor-panel">
-          <div class="instructor-photo-wrap">
-            <picture>
-              <source srcset="./assets/chef-duyen.webp" type="image/webp" />
-              <img
-                src="./assets/chef-duyen.jpg"
-                alt="Em Duyên — người sáng lập và trực tiếp đứng lớp dạy mở quán phở tại Phở Ân Đà Lạt"
-                width="900"
-                height="1200"
-                class="instructor-photo"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+        <!-- Fixed 4-Week Interactive Offline Roadmap (Tuần 1 -> Tuần 4) -->
+        <div class="atelier-block">
+          <div class="roadmap-head" data-reveal>
+            <h3 class="block-title">Lộ trình thực hành 4 tuần tại bếp thật</h3>
+            <p class="roadmap-caption">Học đến đâu đứng bếp làm tay đến đó — vững quy trình để khai trương trong 60–90 ngày.</p>
           </div>
 
-          <div class="instructor-body">
-            <p class="instructor-role">Người trực tiếp đứng lớp</p>
-            <h3 class="instructor-name">Em Duyên — Chủ quán Phở Ân Đà Lạt</h3>
-            <p class="instructor-bio">
-              Với khoảng 10 năm tự tay đứng nồi nước dùng, tinh chỉnh công thức và điều hành quán phở bán sáng đông khách tại Đà Lạt, Em Duyên chia sẻ thẳng thắn cả những lỗi dễ mất tiền khi mới mở quán để học viên rút ngắn thời gian thử sai.
+          <div class="roadmap-rail" id="roadmap-rail">
+            <div class="roadmap-progress-line" aria-hidden="true">
+              <span class="roadmap-progress-fill" id="roadmap-progress-fill"></span>
+            </div>
+
+            <ol class="roadmap-steps">
+              <li class="roadmap-node is-active" data-step="0" tabindex="0">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <span class="roadmap-week">Tuần 1</span>
+                <h4>Công thức &amp; thực hành nấu</h4>
+                <p>Chọn xương, sơ chế thịt bò, căn lửa hầm nước dùng, nêm nếm chuẩn vị và trực tiếp ra tô tại bếp.</p>
+              </li>
+              <li class="roadmap-node" data-step="1" tabindex="0">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <span class="roadmap-week">Tuần 2</span>
+                <h4>Setup quán &amp; bài toán cost</h4>
+                <p>Vẽ sơ đồ bếp một chiều, chốt danh mục thiết bị, lập bảng tính cost theo địa phương và định giá bán có lời.</p>
+              </li>
+              <li class="roadmap-node" data-step="2" tabindex="0">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <span class="roadmap-week">Tuần 3</span>
+                <h4>Vận hành &amp; xử lý tình huống</h4>
+                <p>Thực tập nhịp bán giờ cao điểm sáng, quản lý nguyên liệu, điều phối nhân sự và xử lý phản hồi thực tế.</p>
+              </li>
+              <li class="roadmap-node" data-step="3" tabindex="0">
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <span class="roadmap-week">Tuần 4</span>
+                <h4>Marketing &amp; kế hoạch khai trương</h4>
+                <p>Chuẩn hóa Google Maps, Facebook địa phương và hoàn thiện kế hoạch chi tiết cho ngày khai trương quán.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Em Duyên — Master Instructor Editorial Portrait Spread -->
+        <div class="atelier-block instructor-spread">
+          <div class="instructor-portrait-col" data-reveal="curtain">
+            <div class="instructor-frame">
+              <picture>
+                <source srcset="./assets/chef-duyen.webp" type="image/webp" />
+                <img
+                  src="./assets/chef-duyen.jpg"
+                  alt="Em Duyên — chủ quán và người trực tiếp đứng lớp dạy mở quán phở tại Phở Ân Đà Lạt"
+                  width="900"
+                  height="1200"
+                  class="instructor-photo"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          </div>
+
+          <div class="instructor-copy-col" data-reveal data-reveal-delay="100">
+            <h3 class="instructor-title">Em Duyên — Người trực tiếp đứng lớp tại <span class="nowrap">Phở Ân</span></h3>
+            <p class="instructor-story">
+              Với khoảng 10 năm tự tay đứng nồi nước dùng, tinh chỉnh hương vị và điều hành quán phở bán sáng đông khách ở Đà Lạt, Em Duyên chia sẻ thẳng thắn cả những sai lầm dễ mất tiền khi mới mở quán để học viên tiết kiệm hàng tháng thử sai.
             </p>
 
-            <div class="support-bonus-grid">
-              <div class="support-box">
+            <div class="instructor-columns">
+              <div class="instructor-list-group">
                 <h4>Đồng hành sau khóa học</h4>
                 <ul>
                   <li>Tư vấn đánh giá mặt bằng trước khi đặt cọc thuê.</li>
-                  <li>Review lại menu và mức giá bán theo khu vực mở quán.</li>
+                  <li>Review thực đơn và mức giá bán theo khu vực mở quán.</li>
                   <li>Góp ý kế hoạch marketing cho tuần lễ khai trương.</li>
-                  <li>Tham gia nhóm học viên kín để trao đổi khi vận hành thực tế.</li>
+                  <li>Tham gia nhóm học viên kín để hỏi đáp lâu dài khi vận hành.</li>
                 </ul>
               </div>
 
-              <div class="support-box support-box-gold">
+              <div class="instructor-list-group">
                 <h4>Quà tặng khi đăng ký</h4>
                 <ul>
                   <li>File bảng tính cost nguyên liệu chi tiết theo từng tô phở.</li>
-                  <li>Bộ checklist mở quán A–Z từ pháp lý, dụng cụ đến chuẩn bị khai trương.</li>
-                  <li>01 buổi tư vấn riêng 1–1 theo ngân sách và mặt bằng dự kiến của bạn.</li>
+                  <li>Bộ checklist mở quán A–Z từ dụng cụ đến ngày khai trương.</li>
+                  <li>01 buổi tư vấn riêng 1–1 theo vốn và mặt bằng thực tế của bạn.</li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- FAQ Accordion + Consultation Form / CTA -->
-        <div class="subsection faq-contact-grid" id="tu-van">
-          <div class="faq-column">
-            <h3 class="subsection-title">Câu hỏi thường gặp</h3>
+        <!-- Smooth Animated FAQ Accordion + Editorial Consultation Desk -->
+        <div class="atelier-block faq-consult-spread" id="tu-van">
+          <div class="faq-col" data-reveal>
+            <h3 class="block-title">Câu hỏi thường gặp</h3>
             <div class="faq-list">
-              <div class="faq-item">
+              <div class="faq-item is-open">
                 <button
                   type="button"
                   class="faq-trigger"
@@ -639,12 +734,14 @@
                   id="faq-btn-1"
                 >
                   <span>Chưa từng nấu phở hay kinh doanh ăn uống có học được không?</span>
-                  <span class="faq-icon" aria-hidden="true"></span>
+                  <span class="faq-plus" aria-hidden="true"></span>
                 </button>
                 <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
-                  <p>
-                    Hoàn toàn được. Chương trình được thiết kế cầm tay chỉ việc từ bước chọn xương, sơ chế thịt, định lượng gia vị đến cách tính cost và quản lý bán sáng, giúp người mới nắm chắc quy trình chuẩn ngay từ đầu.
-                  </p>
+                  <div class="faq-panel-inner">
+                    <p>
+                      Hoàn toàn được. Chương trình cầm tay chỉ việc từ bước chọn xương, sơ chế thịt, định lượng gia vị đến tính cost và vận hành ca sáng, giúp người mới nắm vững quy trình chuẩn ngay từ đầu.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -657,12 +754,14 @@
                   id="faq-btn-2"
                 >
                   <span>Khóa học kéo dài bao lâu và học trực tiếp ở đâu?</span>
-                  <span class="faq-icon" aria-hidden="true"></span>
+                  <span class="faq-plus" aria-hidden="true"></span>
                 </button>
-                <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
-                  <p>
-                    Khóa học tổ chức 100% offline tại quán Phở Ân, 23/5 Trần Phú, Đà Lạt theo lộ trình 4 tuần (4 học phần trọng tâm), gắn liền với nhịp vận hành thực tế để bạn có thể tự tin mở quán sau 60–90 ngày.
-                  </p>
+                <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+                  <div class="faq-panel-inner">
+                    <p>
+                      Khóa học tổ chức 100% offline tại quán Phở Ân, 23/5 Trần Phú, Đà Lạt theo lộ trình 4 tuần (4 học phần trọng tâm), gắn sát nhịp bán thực tế để bạn sẵn sàng khai trương sau 60–90 ngày.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -675,12 +774,14 @@
                   id="faq-btn-3"
                 >
                   <span>Sau khi kết thúc khóa học, quán có tiếp tục hỗ trợ không?</span>
-                  <span class="faq-icon" aria-hidden="true"></span>
+                  <span class="faq-plus" aria-hidden="true"></span>
                 </button>
-                <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
-                  <p>
-                    Có. Em Duyên tiếp tục đồng hành cùng học viên trong giai đoạn tìm mặt bằng, rà soát menu, cân đối giá bán, chạy marketing khai trương và giải đáp tình huống phát sinh trong nhóm học viên kín.
-                  </p>
+                <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+                  <div class="faq-panel-inner">
+                    <p>
+                      Có. Em Duyên tiếp tục đồng hành cùng học viên khi chọn mặt bằng, rà soát menu, cân đối giá bán, chuẩn bị marketing khai trương và giải đáp tình huống phát sinh trong nhóm học viên kín.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -693,47 +794,45 @@
                   id="faq-btn-4"
                 >
                   <span>Học phí và lịch khai giảng gần nhất như thế nào?</span>
-                  <span class="faq-icon" aria-hidden="true"></span>
+                  <span class="faq-plus" aria-hidden="true"></span>
                 </button>
-                <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
-                  <p>
-                    Mỗi đợt lớp giới hạn số học viên để đảm bảo kèm sát trong bếp thật. Bạn hãy gọi trực tiếp hotline tư vấn khóa học <strong>0869 194 805</strong> hoặc để lại thông tin bên cạnh để nhận lịch khai giảng và học phí cập nhật nhất.
-                  </p>
+                <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+                  <div class="faq-panel-inner">
+                    <p>
+                      Mỗi đợt lớp giới hạn số học viên để kèm sát trong bếp thật. Bạn hãy gọi trực tiếp hotline tư vấn khóa học <strong>0869 194 805</strong> hoặc để lại thông tin bên cạnh để nhận lịch khai giảng gần nhất.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Consultation Card + Static Inquiry Form -->
-          <div class="consult-card">
-            <h3>Nhận tư vấn lộ trình mở quán</h3>
-            <p class="consult-lead">
-              Trao đổi trực tiếp với đội ngũ khóa học Phở Ân về lịch học offline tại Đà Lạt, dự trù vốn và khu vực bạn dự định mở quán.
+          <!-- Editorial Reservation / Consultation Desk -->
+          <div class="consult-desk" data-reveal data-reveal-delay="120">
+            <h3 class="consult-title">Nhận tư vấn lộ trình mở quán</h3>
+            <p class="consult-sub">
+              Trao đổi trực tiếp về lịch học offline tại Đà Lạt, dự trù vốn và khu vực bạn dự định mở quán.
             </p>
 
-            <div class="consult-direct-actions">
-              <a href="tel:0869194805" class="btn btn-gold btn-block">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <div class="consult-quick-links">
+              <a href="tel:0869194805" class="btn btn-amber btn-block">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-                <span>Gọi tư vấn khóa học: <span class="nowrap">0869 194 805</span></span>
+                <span>Gọi khóa học: <span class="nowrap">0869 194 805</span></span>
               </a>
               <a
                 href="https://www.facebook.com/PhoAnDalat/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-outline-light btn-block"
+                class="btn btn-ghost-light btn-block"
               >
                 <span>Nhắn Facebook Phở Ân Đà Lạt</span>
               </a>
             </div>
 
-            <div class="consult-divider" aria-hidden="true">
-              <span>hoặc để lại thông tin để được gọi lại</span>
-            </div>
-
-            <form class="inquiry-form" id="inquiry-form" novalidate>
-              <div class="field">
+            <form class="editorial-form" id="inquiry-form" novalidate>
+              <div class="editorial-field">
                 <label for="inq-name">Họ và tên</label>
                 <input
                   type="text"
@@ -744,7 +843,7 @@
                   required
                 />
               </div>
-              <div class="field">
+              <div class="editorial-field">
                 <label for="inq-phone">Số điện thoại / Zalo</label>
                 <input
                   type="tel"
@@ -755,7 +854,7 @@
                   required
                 />
               </div>
-              <div class="field">
+              <div class="editorial-field">
                 <label for="inq-city">Khu vực dự định mở quán (không bắt buộc)</label>
                 <input
                   type="text"
@@ -765,23 +864,23 @@
                 />
               </div>
               <p class="form-error" id="form-error" role="alert" hidden></p>
-              <button type="submit" class="btn btn-gold btn-block">Gửi yêu cầu tư vấn</button>
+              <button type="submit" class="btn btn-cream btn-block">Gửi yêu cầu tư vấn</button>
             </form>
 
             <div class="form-confirmation" id="form-confirmation" role="status" aria-live="polite" hidden>
               <h4>Đã ghi nhận thông tin tư vấn</h4>
               <p id="form-confirmation-text"></p>
               <div class="confirm-actions">
-                <a href="tel:0869194805" class="btn btn-gold btn-sm">Gọi ngay 0869 194 805</a>
+                <a href="tel:0869194805" class="btn btn-amber btn-sm">Gọi ngay 0869 194 805</a>
                 <a
                   href="https://www.facebook.com/PhoAnDalat/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-outline-light btn-sm"
+                  class="btn btn-ghost-light btn-sm"
                 >
-                  Mở Facebook Phở Ân
+                  Mở Facebook
                 </a>
-                <button type="button" class="btn-text" id="reset-form-btn">Nhập lại</button>
+                <button type="button" class="btn-link" id="reset-form-btn">Nhập lại</button>
               </div>
             </div>
           </div>
@@ -790,66 +889,60 @@
     </section>
   </main>
 
-  <!-- Section 5: Footer + Official External lamdongmoi.vn Badge -->
+  <!-- Chapter VI: Monumental Editorial Footer + Official External lamdongmoi.vn Badge -->
   <footer class="site-footer" id="lien-he">
     <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-lockup">
+      <div class="footer-monument" aria-hidden="true">Phở Ân Đà Lạt</div>
+
+      <div class="footer-ledger">
+        <div class="footer-col footer-col-brand">
+          <div class="footer-brand-row">
             <img
               src="./assets/logo-phoan.webp"
               alt="Logo Phở Ân Đà Lạt"
-              width="52"
-              height="52"
+              width="48"
+              height="48"
               loading="lazy"
               decoding="async"
             />
             <div>
-              <strong class="footer-title">Phở Ân Đà Lạt</strong>
-              <p class="footer-tagline">Phở bò sáng phố núi &amp; Đào tạo mở quán phở thực chiến</p>
+              <strong class="footer-brand-name">Phở Ân Đà Lạt</strong>
+              <p class="footer-brand-note">Phở bò sáng phố núi &amp; Đào tạo mở quán</p>
             </div>
           </div>
           <p class="footer-address">
             23/5 Trần Phú, Đà Lạt, Lâm Đồng (Hẻm Ngân hàng Agribank)<br />
-            Giờ bán sáng: ~06:00 – 12:00 hằng ngày (hay hết sớm)
+            Phục vụ sáng: ~06:00 – 12:00 hằng ngày (hay hết sớm)
           </p>
         </div>
 
         <div class="footer-col">
           <h3>Hotline liên hệ</h3>
-          <ul class="footer-contact-list">
+          <ul class="footer-phones">
             <li>
-              <span class="contact-role">Đặt bàn / hỏi quán phở</span>
-              <a href="tel:0911991725" class="contact-number">0911 991 725</a>
+              <span class="phone-role">Liên hệ quán phở</span>
+              <a href="tel:0911991725" class="phone-num">0911 991 725</a>
             </li>
             <li>
-              <span class="contact-role">Tư vấn khóa học mở quán</span>
-              <a href="tel:0869194805" class="contact-number">0869 194 805</a>
+              <span class="phone-role">Tư vấn khóa học mở quán</span>
+              <a href="tel:0869194805" class="phone-num">0869 194 805</a>
             </li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Kết nối với Phở Ân</h3>
-          <ul class="social-list">
-            <li>
-              <a href="https://maps.app.goo.gl/uSEujk8E2tFCaqjx9" target="_blank" rel="noopener noreferrer">Google Maps (Chỉ đường)</a>
-            </li>
-            <li>
-              <a href="https://www.facebook.com/PhoAnDalat/" target="_blank" rel="noopener noreferrer">Facebook — Phở Ân Đà Lạt</a>
-            </li>
-            <li>
-              <a href="https://www.tiktok.com/@phoandalat" target="_blank" rel="noopener noreferrer">TikTok — @phoandalat</a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@Phoandalat" target="_blank" rel="noopener noreferrer">YouTube — @Phoandalat</a>
-            </li>
+          <h3>Kênh chính thức</h3>
+          <ul class="footer-links">
+            <li><a href="https://maps.app.goo.gl/uSEujk8E2tFCaqjx9" target="_blank" rel="noopener noreferrer">Google Maps (Chỉ đường)</a></li>
+            <li><a href="https://www.facebook.com/PhoAnDalat/" target="_blank" rel="noopener noreferrer">Facebook — Phở Ân Đà Lạt</a></li>
+            <li><a href="https://www.tiktok.com/@phoandalat" target="_blank" rel="noopener noreferrer">TikTok — @phoandalat</a></li>
+            <li><a href="https://www.youtube.com/@Phoandalat" target="_blank" rel="noopener noreferrer">YouTube — @Phoandalat</a></li>
           </ul>
         </div>
 
-        <div class="footer-col footer-badge-col">
+        <div class="footer-col">
           <h3>Niêm yết địa phương</h3>
-          <p class="badge-caption">Địa chỉ Phở Ân Đà Lạt được xác thực trên danh bạ tiện ích Lâm Đồng Mới:</p>
+          <p class="badge-note">Xác thực trên danh bạ tiện ích Lâm Đồng Mới:</p>
           <a
             href="https://lamdongmoi.vn/utilities/da-lat-pho-an-235-d-tran-phu?utm_source=badge&utm_medium=embed"
             target="_blank"
@@ -870,7 +963,7 @@
 
       <div class="footer-bottom">
         <p>© Phở Ân Đà Lạt · 23/5 Trần Phú, Đà Lạt, Lâm Đồng.</p>
-        <a href="#top" class="back-to-top">Lên đầu trang</a>
+        <a href="#top" class="back-to-top">Trở về đầu trang</a>
       </div>
     </div>
   </footer>
