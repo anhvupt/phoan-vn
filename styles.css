@@ -29,8 +29,8 @@
   --rule-amber: rgba(223, 157, 73, 0.42);
 
   /* Typography */
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Grenze Gotisch', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
@@ -579,16 +579,16 @@ input {
 .hero-title {
   margin: 0 0 18px;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.8vw, 5rem);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.6rem, 5.8vw, 5.15rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: #fffaf0;
   text-wrap: balance;
 }
 
 .hero-title-italic {
-  font-style: italic;
+  font-style: normal;
   font-weight: 500;
   color: var(--parchment);
 }
@@ -743,9 +743,9 @@ input {
   gap: 26px;
   width: max-content;
   font-family: var(--font-display);
-  font-size: 1.18rem;
-  font-style: italic;
+  font-size: 1.24rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   will-change: transform;
   animation: marquee-scroll 34s linear infinite;
 }
@@ -795,10 +795,10 @@ input {
 .editorial-heading {
   margin: 0 0 20px;
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
-  font-weight: 600;
-  line-height: 1.09;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 4.4vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -1271,9 +1271,8 @@ input {
 .syllabus-num {
   font-family: var(--font-display);
   font-variant-numeric: lining-nums tabular-nums;
-  font-size: 1.65rem;
-  font-style: italic;
-  font-weight: 500;
+  font-size: 1.75rem;
+  font-weight: 600;
   line-height: 1.1;
   color: var(--amber);
 }
@@ -1661,10 +1660,10 @@ input {
 
 .footer-monument {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 9.2vw, 7.2rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.8rem, 9.2vw, 7.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
   color: rgba(247, 239, 225, 0.14);
   margin-bottom: clamp(32px, 5vw, 52px);
   user-select: none;
